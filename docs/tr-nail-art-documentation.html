@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TR Nail Art: Project documentation</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FFF7FA;--card:#FFFFFF;--text:#24141F;--muted:#6B5563;--main:#B8145F;--on:#FFFFFF;--alt:#6D3FD1;--line:#EBD5E0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#140D18;--card:#221728;--text:#F8EEF6;--muted:#C3AFC4;--main:#FF7AB8;--on:#22071A;--alt:#B9A1FF;--line:#3D2C45}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#140D18;--card:#221728;--text:#F8EEF6;--muted:#C3AFC4;--main:#FF7AB8;--on:#22071A;--alt:#B9A1FF;--line:#3D2C45}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.65 'Plus Jakarta Sans',system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:24px 20px 80px}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15}
+h1{font-size:clamp(3rem,11vw,6rem);margin:.4em 0 .2em}
+h2{font-size:1.9rem;margin:2.4em 0 .6em;border-bottom:2px solid var(--line);padding-bottom:.3em}
+h3{margin:1.6em 0 .4em;color:var(--alt)}
+a{color:var(--main)}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:20px 0}
+button{font:700 .9rem 'Plus Jakarta Sans',sans-serif;background:var(--main);color:var(--on);border:0;border-radius:99px;padding:10px 18px;cursor:pointer}
+:focus-visible{outline:3px solid var(--alt);outline-offset:2px}
+.tips{display:flex;gap:6px;margin-top:8px}
+.tips i{width:30px;height:54px;border-radius:15px 15px 9px 9px;background:var(--main)}
+.tips i:nth-child(even){background:var(--alt)}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card)}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border:1px solid var(--line)}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:.85rem}
+.done{border-left:5px solid var(--main);background:var(--card);padding:10px 14px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;border:1px solid var(--line)}
+@media print{button,nav{display:none}}
+</style>
+</head>
+<body>
+<main>
+<button id="t" type="button">Switch day or night</button>
+<div class="tips" aria-hidden="true" style="margin-top:36px"><i></i><i></i><i></i><i></i><i></i></div>
+<h1>TR Nail Art</h1>
+<p>A booking and design-discovery web app for nail artists and salons, built for Gen Z customers on their phones. This is a non-commercial portfolio project. Version 1.0 of this plan, 29 December 2026.</p>
+<nav><a href="#scope">Scope</a><a href="#stack">Tech stack</a><a href="#design">Design</a><a href="#system">System</a><a href="#phases">Phases</a><a href="#quality">Testing</a><a href="#deploy">Deployment</a><a href="#commercial">Going commercial</a></nav>
+
+<h2 id="scope">1. Scope</h2>
+<p><b>Problem (assumption to check with real salons):</b> bookings handled in chat get lost or clash, and customers can’t easily browse designs and prices.</p>
+<div class="wrap"><table>
+<tr><th>User</th><th>Can do</th></tr>
+<tr><td>Customer</td><td>Browse and filter designs, see price and duration, book, cancel or reschedule, save favourites</td></tr>
+<tr><td>Salon owner</td><td>Manage designs, services, working hours and bookings; view a dashboard; import customers</td></tr>
+<tr><td>Admin</td><td>Create and disable salons</td></tr>
+</table></div>
+<p><b>Must have:</b> gallery, login, booking, owner dashboard. <b>Should have:</b> AI design suggestions, customer import, test-mode payment. <b>Later:</b> reviews, loyalty points, WhatsApp reminders.</p>
+<p><b>Targets:</b> book in under 60 seconds, no double bookings, usable at 360 px width, Lighthouse accessibility 90 or higher.</p>
+
+<h2 id="stack">2. Tech stack</h2>
+<div class="wrap"><table>
+<tr><th>Layer</th><th>Choice</th><th>Why</th></tr>
+<tr><td>Front end</td><td>Next.js, TypeScript, Tailwind CSS</td><td>Fast mobile pages, simple Vercel deploys</td></tr>
+<tr><td>Back end</td><td>ASP.NET Core Web API on .NET 10, C#</td><td>Shows your .NET skills</td></tr>
+<tr><td>Data</td><td>PostgreSQL (Neon free tier), EF Core</td><td>Reliable constraints for bookings</td></tr>
+<tr><td>Images</td><td>Supabase Storage</td><td>Free tier for gallery photos</td></tr>
+<tr><td>Login</td><td>ASP.NET Core Identity with JWT in httpOnly cookies</td><td>Roles for customer, owner, admin</td></tr>
+<tr><td>AI</td><td>Gemini API free tier, called from the API only</td><td>Keeps the key off the browser</td></tr>
+<tr><td>Payments</td><td>Razorpay test mode</td><td>No real money</td></tr>
+<tr><td>Testing</td><td>xUnit, Playwright, Postman</td><td>Covers QA skills</td></tr>
+<tr><td>CI and hosting</td><td>GitHub Actions; Vercel for web; Render or Azure free tier for API</td><td>Automated checks and a live link</td></tr>
+</table></div>
+<p>Free-tier limits change, so check each provider before signing up.</p>
+
+<h2 id="design">3. Design</h2>
+<p>Recommended look: berry pink with violet, inspired by nail polish. Day is soft and bright; night is deep plum. The page follows the device setting, with a manual switch.</p>
+<div class="wrap"><table>
+<tr><th>Token</th><th>Day</th><th>Night</th><th>Use</th></tr>
+<tr><td>Background</td><td><span class="sw" style="background:#FFF7FA"></span>#FFF7FA</td><td><span class="sw" style="background:#140D18"></span>#140D18</td><td>Page</td></tr>
+<tr><td>Surface</td><td><span class="sw" style="background:#FFFFFF"></span>#FFFFFF</td><td><span class="sw" style="background:#221728"></span>#221728</td><td>Cards, forms</td></tr>
+<tr><td>Text</td><td><span class="sw" style="background:#24141F"></span>#24141F</td><td><span class="sw" style="background:#F8EEF6"></span>#F8EEF6</td><td>Body copy</td></tr>
+<tr><td>Muted</td><td><span class="sw" style="background:#6B5563"></span>#6B5563</td><td><span class="sw" style="background:#C3AFC4"></span>#C3AFC4</td><td>Hints</td></tr>
+<tr><td>Primary</td><td><span class="sw" style="background:#B8145F"></span>#B8145F</td><td><span class="sw" style="background:#FF7AB8"></span>#FF7AB8</td><td>Main buttons, links</td></tr>
+<tr><td>On primary</td><td>#FFFFFF</td><td>#22071A</td><td>Button text</td></tr>
+<tr><td>Accent</td><td><span class="sw" style="background:#6D3FD1"></span>#6D3FD1</td><td><span class="sw" style="background:#B9A1FF"></span>#B9A1FF</td><td>Tags, focus ring</td></tr>
+</table></div>
+<p><b>Fonts (Google Fonts):</b> Bricolage Grotesque 700 to 800 for headings, for a playful but clear voice; Plus Jakarta Sans 400, 600 and 700 for body and buttons. Body size is at least 16 px.</p>
+<h3>Screens and UI rules</h3>
+<ul>
+<li>Home: newest designs first, with a “Book this look” button.</li>
+<li>Gallery: filters for colour, style, occasion and price; two columns on phones.</li>
+<li>Booking: design, date and time, confirm. Three steps with a visible summary.</li>
+<li>My bookings and owner dashboard: clear status, reschedule and cancel.</li>
+<li>Tap targets at least 44 px, alt text on every photo, reduced-motion support.</li>
+<li>Use only your own photos or ones you have permission to use.</li>
+</ul>
+
+<h2 id="system">4. System design</h2>
+<pre>Browser → Next.js (Vercel) → ASP.NET Core API → PostgreSQL
+                                   ├→ Supabase Storage
+                                   ├→ Gemini API
+                                   └→ Razorpay (test)</pre>
+<h3>Folders</h3>
+<pre>tr-nail-art/
+  web/            Next.js app
+  api/src/        Api, Application, Domain, Infrastructure
+  api/tests/      unit and integration tests
+  e2e/            Playwright tests
+  docs/           this file, test plan, decisions
+  .github/workflows/ci.yml</pre>
+<h3>Database</h3>
+<div class="wrap"><table>
+<tr><th>Table</th><th>Main fields</th></tr>
+<tr><td>Salons</td><td>Id, Name, City, TimeZone</td></tr>
+<tr><td>Users</td><td>Id, SalonId (empty for customers), Name, Email, Role</td></tr>
+<tr><td>Customers</td><td>Id, SalonId, UserId (optional), Name, Phone</td></tr>
+<tr><td>Artists</td><td>Id, SalonId, Name</td></tr>
+<tr><td>Designs</td><td>Id, SalonId, Title, ImageUrl, Tags, Price, DurationMinutes</td></tr>
+<tr><td>WorkingHours</td><td>ArtistId, Weekday, Start, End</td></tr>
+<tr><td>Bookings</td><td>Id, SalonId, ArtistId, CustomerId, DesignId, StartsAt, EndsAt, Status, Price</td></tr>
+</table></div>
+<p>Stop double booking in the database, not only in code:</p>
+<pre>CREATE EXTENSION IF NOT EXISTS btree_gist;
+ALTER TABLE "Bookings" ADD CONSTRAINT no_overlap
+EXCLUDE USING gist (
+  "ArtistId" WITH =,
+  tstzrange("StartsAt","EndsAt") WITH &&
+) WHERE ("Status" <> 'Cancelled');</pre>
+<h3>API (prefix /api/v1)</h3>
+<div class="wrap"><table>
+<tr><th>Endpoint</th><th>Purpose</th><th>Access</th></tr>
+<tr><td>POST /auth/register, /auth/login</td><td>Account and session</td><td>Public</td></tr>
+<tr><td>GET /salons/{id}/designs</td><td>Gallery with filters</td><td>Public</td></tr>
+<tr><td>GET /salons/{id}/slots</td><td>Free times for a date and design</td><td>Public</td></tr>
+<tr><td>POST /bookings</td><td>Create; returns 409 if the slot is taken</td><td>Customer</td></tr>
+<tr><td>PATCH /bookings/{id}</td><td>Reschedule or cancel</td><td>Customer, owner</td></tr>
+<tr><td>POST, PUT, DELETE /owner/designs</td><td>Manage gallery</td><td>Owner</td></tr>
+<tr><td>GET /owner/dashboard</td><td>Bookings and popular designs</td><td>Owner</td></tr>
+<tr><td>POST /owner/imports</td><td>Upload, map columns, preview, confirm</td><td>Owner</td></tr>
+<tr><td>POST /ai/suggest</td><td>Return design IDs for “pastel look for a wedding”</td><td>Customer</td></tr>
+</table></div>
+<h3>Security and AI rules</h3>
+<ul>
+<li>Take SalonId from the signed-in user for owner actions; never trust it from the request.</li>
+<li>Keep secrets in environment variables. Validate inputs and uploads, and rate-limit login and AI calls.</li>
+<li>AI may only pick from existing design IDs. If it fails, show normal filtered results.</li>
+<li>Send AI only column names and made-up sample rows during import, never real customer data.</li>
+</ul>
+
+<h2 id="phases">5. Phases</h2>
+<h3>Phase 1: Foundation (30 December to 5 January)</h3>
+<ul><li>Repo, folders, CI build, database, migrations, seed data.</li><li>Login with roles, theme tokens, fonts, first deployment.</li></ul>
+<p class="done">Done when a user can sign in on the live site.</p>
+<h3>Phase 2: Gallery and booking (6 to 12 January)</h3>
+<ul><li>Design management, filters, slot calculation, booking, reschedule, cancel.</li><li>Unit tests for slots and overlap.</li></ul>
+<p class="done">Done when two simultaneous requests for one slot produce one booking.</p>
+<h3>Phase 3: Dashboard, payment, AI (13 to 19 January)</h3>
+<ul><li>Owner dashboard, Razorpay test checkout with server-side signature check.</li><li>AI suggestions and 20 test prompts with expected results.</li></ul>
+<p class="done">Done when both user journeys work on a phone.</p>
+<h3>Phase 4: Import, QA, launch (20 to 26 January)</h3>
+<ul><li>CSV and Excel import with column mapping, duplicate and error report.</li><li>Playwright tests, bug fixes, README, screenshots, 2-minute demo video.</li></ul>
+<p class="done">Done when tests pass in CI and a stranger can try the demo.</p>
+<p>Apply for jobs from Phase 1. Share the live link as soon as it exists.</p>
+
+<h2 id="quality">6. Testing</h2>
+<div class="wrap"><table>
+<tr><th>ID</th><th>Scenario</th><th>Expected</th></tr>
+<tr><td>T01</td><td>Book a free slot</td><td>Booking confirmed</td></tr>
+<tr><td>T02</td><td>Two users book the same slot</td><td>One succeeds, one gets 409</td></tr>
+<tr><td>T03</td><td>Book in the past or outside hours</td><td>Rejected with a clear message</td></tr>
+<tr><td>T04</td><td>Owner opens another salon’s booking</td><td>404</td></tr>
+<tr><td>T05</td><td>Import with duplicate phones</td><td>Listed in report, not saved twice</td></tr>
+<tr><td>T06</td><td>AI service is down</td><td>Gallery still works</td></tr>
+<tr><td>T07</td><td>Payment signature is altered</td><td>Payment not marked paid</td></tr>
+</table></div>
+<p>Log bugs as GitHub Issues with steps, expected result, actual result, severity and screenshot.</p>
+
+<h2 id="deploy">7. Deployment</h2>
+<ol>
+<li>Push to GitHub; CI must pass.</li>
+<li>Create the database and apply migrations.</li>
+<li>Deploy the API with its Dockerfile and set <code>DATABASE_URL</code>, <code>JWT_KEY</code>, <code>GEMINI_API_KEY</code>, <code>RAZORPAY_KEY</code>, <code>RAZORPAY_SECRET</code> and storage keys.</li>
+<li>Import <code>web/</code> into Vercel and proxy <code>/api</code> to the API with a Next.js rewrite, so cookies stay on one site.</li>
+<li>Run a smoke test. Free API hosts may be slow to wake after idle time.</li>
+</ol>
+
+<h2 id="commercial">8. Going commercial later</h2>
+<ul>
+<li>Vercel Hobby is for non-commercial use, so move to a paid plan or another suitable host first.</li>
+<li>Review every provider’s paid terms, including AI data use; switch payments to live mode after verification.</li>
+<li>Add a domain, backups, monitoring, privacy policy, terms and consent for customer data.</li>
+<li>Check that the name “TR Nail Art” is free to use.</li>
+</ul>
+</main>
+<script>
+document.getElementById('t').onclick=function(){
+var r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+r.dataset.theme=d?'light':'dark';};
+</script>
+</body>
+</html>

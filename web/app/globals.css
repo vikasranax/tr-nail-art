@@ -1,0 +1,15 @@
+:root { color-scheme: light; --bg:#FFF7FA; --card:#FFFFFF; --text:#24141F; --main:#B8145F; --on:#FFFFFF; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark; --bg:#140D18; --card:#221728; --text:#F8EEF6; --main:#FF7AB8; --on:#22071A; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --bg:#140D18; --card:#221728; --text:#F8EEF6; --main:#FF7AB8; --on:#22071A; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--body), sans-serif; line-height: 1.6; }
+main { max-width: 900px; margin: auto; padding: 24px; }
+h1, h2 { font-family: var(--head), sans-serif; }
+h1 { font-size: clamp(2.5rem, 10vw, 5rem); margin-top: 24px; }
+button { background: var(--main); color: var(--on); border: 0; border-radius: 99px; padding: 12px 20px; font: inherit; cursor: pointer; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; margin-top: 24px; }
+article { background: var(--card); border-radius: 16px; padding: 12px; }
+.swatch { height: 160px; border-radius: 80px 80px 12px 12px; }
+h2 { font-size: 1.1rem; margin-top: 8px; }
